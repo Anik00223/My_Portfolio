@@ -1,26 +1,331 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Reference-inspired warm archival cream (Day) & deep charcoal-slate (Night) */
+  --hero-day-bg: #efede7;
+  --hero-day-ink: #17191c;
+  --hero-day-muted: #646870;
+  --hero-day-line: rgba(23, 25, 28, 0.12);
+
+  --hero-night-bg: #15191d;
+  --hero-night-ink: #f4f3ee;
+  --hero-night-muted: #989fa8;
+  --hero-night-line: rgba(244, 243, 238, 0.12);
+
+  --room-bg: #1e2326;
+  --room-card: #1a1f22;
+  --room-card-elev: #22282c;
+  --room-line: rgba(244, 243, 238, 0.1);
+
+  --door-blue: #2f6db8;
+  --door-slate: #5f6572;
+  --door-sage: #7ea97e;
+  --door-amber: #d47126;
+
+  --footer-bg: #111518;
+  --accent-brass: #d4b16a;
+  --accent-cobalt: #3b6dff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-indic: var(--font-noto-bengali), var(--font-space-grotesk), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #111518;
+  color: #f4f3ee;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #d47126;
+  color: #ffffff;
+}
+
+/* Subtle organic noise texture across the room walls */
+.wall-grain {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 0
+  );
+  background-size: 3px 3px;
+}
+
+.grid-obsidian {
+  background-image:
+    linear-gradient(to right, rgba(243, 241, 236, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 241, 236, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.frame-glow {
+  position: relative;
+}
+
+.frame-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(59, 109, 255, 0.42),
+    rgba(243, 241, 236, 0.08) 42%,
+    rgba(212, 177, 106, 0.35)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Fluted vertical door paneling grooves (exact reference door aesthetic!) */
+.door-fluting {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.12) 0px,
+    rgba(0, 0, 0, 0.12) 1px,
+    rgba(255, 255, 255, 0.06) 2px,
+    rgba(255, 255, 255, 0.01) 5px,
+    transparent 9px
+  );
+}
+
+/* Brushed brass nameplate plaque */
+.brass-plaque {
+  background: linear-gradient(
+    135deg,
+    #f1dca1 0%,
+    #d2ad59 38%,
+    #f8eab9 56%,
+    #b78e3b 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px rgba(92, 66, 18, 0.45),
+    0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Brushed brass lever handle */
+.brass-handle {
+  background: linear-gradient(180deg, #f5e2ad 0%, #c8a24f 52%, #8e6c24 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* Editorial utilities */
+.editorial-italic {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.indic-text {
+  font-family: var(--font-noto-bengali), var(--font-space-grotesk), sans-serif;
+  line-height: 1.65;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pull cord sway idle animation */
+@keyframes cordSway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.animate-cord-sway {
+  transform-origin: top center;
+  animation: cordSway 5.4s ease-in-out infinite;
+}
+
+/* Ambient dust/spark glow inside "Let's go back in time." */
+@keyframes floatSpark {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-10px);
+    opacity: 0.7;
+  }
+}
+
+.animate-spark {
+  animation: floatSpark 4.8s ease-in-out infinite;
+}
+
+/* Data-flow SVG animation for ClariMed AI */
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.4s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(380%);
+  }
+}
+
+.animate-scanline {
+  animation: scanline 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-bar {
+  animation: waveBar 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Subtle film grain */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Apple-inspired Liquid Glass surfaces (refraction on desktop, lighter blur on mobile) */
+.liquid-glass-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(20, 24, 29, 0.78) 0%,
+    rgba(16, 20, 25, 0.68) 50%,
+    rgba(20, 24, 29, 0.76) 100%
+  );
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.liquid-glass-light {
+  background: linear-gradient(
+    180deg,
+    rgba(250, 249, 245, 0.82) 0%,
+    rgba(239, 237, 231, 0.72) 55%,
+    rgba(250, 249, 245, 0.8) 100%
+  );
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1px solid rgba(23, 25, 28, 0.12);
+}
+
+.liquid-glass-fluid-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(17, 21, 24, 0.14) 100%
+  );
+  backdrop-filter: blur(16px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.06);
+}
+
+.liquid-glass-fluid-light {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(239, 237, 231, 0.2) 50%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  backdrop-filter: blur(16px) saturate(175%) brightness(1.05);
+  -webkit-backdrop-filter: blur(16px) saturate(175%) brightness(1.05);
+}
+
+@media (min-width: 1024px) {
+  .liquid-glass-fluid {
+    backdrop-filter: url(#liquid-refract) blur(14px) saturate(190%) brightness(1.07);
+    -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(1.07);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #14181b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 243, 238, 0.2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 157, 118, 0.8);
+}
+
+/* Touch devices hide custom cursor */
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
