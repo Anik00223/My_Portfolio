@@ -147,7 +147,16 @@ export function LiquidGlassWave({
 
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
     const displaceEl = document.getElementById("lg-displace");
-    const turbEl = document.getElementById("lg-turbulence");
+    let lastP = -1;
+    let lastScale = -1;
+    let idleTimer: number | null = null;
+
+    const resetDisplace = () => {
+      if (isDesktop && displaceEl && lastScale !== 0) {
+        lastScale = 0;
+        displaceEl.setAttribute("scale", "0");
+      }
+    };
 
     const proxy = { p: 0 };
     const ctx = gsap.context(() => {
@@ -158,42 +167,47 @@ export function LiquidGlassWave({
           trigger: el,
           start: "top 98%",
           end: "bottom 2%",
-          scrub: 0.55,
+          scrub: 0.45,
           onUpdate: (self) => {
             const p = self.progress;
+            // Skip redundant DOM path rewrites on sub-pixel ticks
+            if (Math.abs(p - lastP) < 0.005) return;
+            lastP = p;
             applyProgress(p);
 
-            // Dynamic specular bell opacity so the glass settles unobtrusively
             const bell = Math.sin(p * Math.PI);
             if (lensRef.current) {
-              lensRef.current.style.opacity = `${(0.28 + bell * 0.68).toFixed(3)}`;
-              lensRef.current.style.transform = `translate3d(0, ${((0.5 - p) * 26).toFixed(1)}px, 0) scaleY(${(0.92 + bell * 0.14).toFixed(3)})`;
+              lensRef.current.style.opacity = `${(0.28 + bell * 0.68).toFixed(2)}`;
+              lensRef.current.style.transform = `translate3d(0, ${((0.5 - p) * 22).toFixed(1)}px, 0) scaleY(${(0.94 + bell * 0.12).toFixed(3)})`;
             }
             if (sheenRef.current) {
-              sheenRef.current.style.transform = `translate3d(${((p - 0.5) * 145).toFixed(1)}%, 0, 0) skewX(-24deg)`;
-              sheenRef.current.style.opacity = `${(0.18 + bell * 0.72).toFixed(3)}`;
+              sheenRef.current.style.transform = `translate3d(${((p - 0.5) * 140).toFixed(1)}%, 0, 0) skewX(-24deg)`;
+              sheenRef.current.style.opacity = `${(0.18 + bell * 0.72).toFixed(2)}`;
             }
 
-            // Desktop-only subtle live optical refraction tied to scroll progress
-            if (isDesktop && displaceEl && turbEl) {
-              const velBoost = Math.min(1, Math.abs(self.getVelocity()) / 1800);
-              const scale = bell * 16 + velBoost * 10;
-              displaceEl.setAttribute("scale", scale.toFixed(1));
-              const freqY = (0.015 + bell * 0.01).toFixed(4);
-              turbEl.setAttribute("baseFrequency", `0.008 ${freqY}`);
+            // Desktop-only cached turbulence map; quantize scale and zero out on idle
+            if (isDesktop && displaceEl) {
+              const velBoost = Math.min(1, Math.abs(self.getVelocity()) / 2400);
+              const nextScale = Math.round((bell * 11 + velBoost * 5) * 2) / 2;
+              if (nextScale !== lastScale) {
+                lastScale = nextScale;
+                displaceEl.setAttribute("scale", `${nextScale}`);
+              }
+              if (idleTimer) window.clearTimeout(idleTimer);
+              idleTimer = window.setTimeout(resetDisplace, 160);
             }
           },
-          onLeave: () => {
-            if (isDesktop && displaceEl) displaceEl.setAttribute("scale", "0");
-          },
-          onLeaveBack: () => {
-            if (isDesktop && displaceEl) displaceEl.setAttribute("scale", "0");
-          },
+          onLeave: resetDisplace,
+          onLeaveBack: resetDisplace,
         },
       });
     }, el);
 
-    return () => ctx.revert();
+    return () => {
+      if (idleTimer) window.clearTimeout(idleTimer);
+      resetDisplace();
+      ctx.revert();
+    };
   }, []);
 
   const initial = buildLiquidPaths(0.18);

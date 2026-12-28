@@ -49,13 +49,15 @@ function FlagshipTiltCard({ project }: { project: FlagshipCaseStudy }) {
         <div className="relative z-10">
           <div className="mb-4 flex items-center justify-between gap-2">
             <span
-              className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em]"
+              data-slug={project.slug}
+              className="t-flagship-eyebrow font-mono text-[10px] font-semibold uppercase tracking-[0.18em]"
               style={{ color: project.accentSoft }}
             >
               FLAGSHIP {project.number}
             </span>
             <span
-              className="rounded-full border px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em]"
+              data-slug={project.slug}
+              className="t-flagship-pill rounded-full border px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.12em]"
               style={{
                 borderColor: `${project.accent}66`,
                 backgroundColor: `${project.accent}1F`,
@@ -85,7 +87,7 @@ function FlagshipTiltCard({ project }: { project: FlagshipCaseStudy }) {
               />
             </div>
           ) : project.slug === "fitforge" ? (
-            <div className="mt-5 rounded-2xl border border-white/10 bg-[#0E131B] p-4 font-mono text-[10.5px]">
+            <div className="light-keep-dark mt-5 rounded-2xl border border-white/10 bg-[#0E131B] p-4 font-mono text-[10.5px]">
               <div className="mb-3 flex items-center justify-between text-[#8FB0FF]">
                 <span>Django 4.2 · DRF · Docker</span>
                 <span className="text-white/45">4 apps</span>
@@ -102,7 +104,7 @@ function FlagshipTiltCard({ project }: { project: FlagshipCaseStudy }) {
               </div>
             </div>
           ) : (
-            <div className="mt-5 rounded-2xl border border-white/10 bg-[#18120D] p-4 font-mono text-[10.5px]">
+            <div className="light-keep-dark mt-5 rounded-2xl border border-white/10 bg-[#18120D] p-4 font-mono text-[10.5px]">
               <div className="mb-3 flex items-center justify-between text-[#F2AC74]">
                 <span>TypeScript · Deterministic Math</span>
                 <span className="text-[#6BE097]">LIVE</span>

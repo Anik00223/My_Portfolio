@@ -56,7 +56,7 @@ export default async function FlagshipCaseStudyPage({
           className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#D8DCE2] transition hover:border-white/40"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Portfolio</span>
+          <span>Back to Projects</span>
         </Link>
 
         <header className="mt-10 border-b border-white/10 pb-10">

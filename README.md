@@ -26,7 +26,7 @@ Cinematic, interactive editorial portfolio built with **Next.js 16 (App Router)*
 All editable copy, contact details, projects, timeline items, research stats, and tech stack groups live in one file:
 `src/data/portfolio.ts`
 
-> **Verify Email**: Your prompt listed `dasa81211@gmail.com` while the uploaded resume PDF lists `dasa8211@gmail.com`. Update `SITE_PROFILE.email` in `src/data/portfolio.ts` (and the resume PDF if needed) once confirmed.
+> **Note**: Contact email across the app is confirmed as `dasa81211@gmail.com`. If your uploaded PDF resume (`public/anik-das-resume.pdf`) still shows an older email, replace the PDF with an updated export.
 
 ## Local Development
 ```bash

@@ -27,11 +27,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
     }
 
     const lenis = new Lenis({
-      duration: 1.12,
+      autoRaf: false, // Single RAF loop driven by gsap.ticker below
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      syncTouch: false, // Preserve native touch scrolling on mobile/tablet
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
     });
 
     lenisRef.current = lenis;
@@ -47,6 +48,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      lenis.off("scroll", ScrollTrigger.update);
       gsap.ticker.remove(onTick);
       lenis.destroy();
       lenisRef.current = null;

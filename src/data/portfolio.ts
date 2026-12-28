@@ -109,9 +109,6 @@ export interface WorkExperienceItem {
 
 /**
  * SINGLE SOURCE OF TRUTH — EDIT PORTFOLIO CONTENT HERE
- *
- * Note on email: Prompt text listed `dasa81211@gmail.com` while the uploaded
- * PDF resume lists `dasa8211@gmail.com`. Update `SITE_PROFILE.email` once confirmed.
  */
 export const SITE_PROFILE = {
   name: "Anik Das",
@@ -124,8 +121,6 @@ export const SITE_PROFILE = {
   university: "Assam Down Town University",
   duration: "2024 – 2028",
   email: "dasa81211@gmail.com",
-  phone: "+91 8011917644",
-  phoneHref: "tel:+918011917644",
   github: "https://github.com/Anik00223",
   linkedin: "https://www.linkedin.com/in/anik-das-893080395/",
   resumePath: "/anik-das-resume.pdf",
@@ -440,7 +435,7 @@ export const DOOR_ROOMS: DoorConfig[] = [
       "Sentinel AI — Planned flagship (in development)",
       "Rehab AI — Planned project (in development)",
       "Honest lifecycle status tags on every entry",
-      "Editable roadmap slots in src/data/portfolio.ts",
+      "Clear roadmap distinctions for upcoming work",
     ],
     projectIds: ["jeevan-ai", "sentinel-ai", "rehab-ai"],
   },
@@ -726,15 +721,13 @@ export const PROJECTS: ProjectItem[] = [
     number: "06",
     title: "HealthMate",
     subtitle: "Java-Based Software Development Project",
-    status: "Software Project · Editable",
+    status: "Software Project · Java",
     statusTone: "prototype",
     categories: ["Product"],
     year: "Java",
     summary:
-      "Additional software engineering project implemented in Java. Module details and screenshots remain editable from the data layer.",
-    stack: ["Java", "Software Engineering", "Editable Scope"],
-    editableNote:
-      "Editable placeholder in src/data/portfolio.ts — add verified modules and repo link anytime.",
+      "Software engineering project implemented in Java, focused on structured object-oriented design and practical application development.",
+    stack: ["Java", "Software Engineering"],
   },
   {
     id: "sentinel-ai",
@@ -746,10 +739,8 @@ export const PROJECTS: ProjectItem[] = [
     categories: ["AI & NLP"],
     year: "Upcoming",
     summary:
-      "Planned flagship AI initiative currently in early framing and development. Architecture notes will be published once finalized.",
-    stack: ["Scope TBD", "In Development"],
-    editableNote:
-      "Editable placeholder in src/data/portfolio.ts — not presented as a finished product.",
+      "Upcoming flagship AI initiative currently in early framing and active development. Detailed documentation will be shared as milestones are completed.",
+    stack: ["AI Systems", "In Development"],
   },
   {
     id: "rehab-ai",
@@ -761,10 +752,8 @@ export const PROJECTS: ProjectItem[] = [
     categories: ["AI & NLP", "Computer Vision"],
     year: "Upcoming",
     summary:
-      "Planned AI-focused rehabilitation project under development. Core methodology and milestones remain editable pending implementation.",
-    stack: ["Scope TBD", "In Development"],
-    editableNote:
-      "Editable placeholder in src/data/portfolio.ts — no clinical claims or unverified features are listed.",
+      "Upcoming AI-focused rehabilitation initiative currently under development. Project scope and documentation will follow as implementation progresses.",
+    stack: ["AI / ML", "In Development"],
   },
 ];
 

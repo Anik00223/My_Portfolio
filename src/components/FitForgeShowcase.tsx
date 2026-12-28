@@ -5,27 +5,27 @@ import { Activity, Database, Layers, Server, Sparkles } from "lucide-react";
 const ARCH_STEPS = [
   {
     icon: Layers,
-    label: "Client UI",
-    tech: "React · Vite",
-    detail: "Collects user fitness goals and presents tailored plans",
+    label: "Modular Django Apps",
+    tech: "Django 4.2 · 4 Apps",
+    detail: "accounts, tracker, nutrition, and ai_planner",
   },
   {
     icon: Server,
     label: "API Layer",
-    tech: "Node.js · Express",
-    detail: "Handles REST API integration & plan requests",
+    tech: "DRF 3.15.1",
+    detail: "Session-authenticated, throttled REST endpoints",
   },
   {
     icon: Sparkles,
     label: "Agent Layer",
-    tech: "Agno · Gemini 2.0 Flash",
-    detail: "Orchestrates AI agents for workout & nutrition generation",
+    tech: "Agno 1.2.6 · Llama 3.3 70B",
+    detail: "Diet, fitness & coordinator agents via NVIDIA with retries",
   },
   {
     icon: Database,
-    label: "Data & Cache",
-    tech: "PostgreSQL · Redis",
-    detail: "Relational persistence paired with low-latency caching",
+    label: "Data & Runtime",
+    tech: "PostgreSQL · Redis · Docker",
+    detail: "psycopg2 / SQLite dev, django-redis, WhiteNoise & Gunicorn",
   },
 ];
 
@@ -56,7 +56,7 @@ export function FitForgeShowcase() {
               </div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3B6DFF]/35 bg-[#3B6DFF]/12 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#8FB0FF]">
                 <Activity className="h-3 w-3" />
-                Docker · Render
+                Docker · Gunicorn
               </span>
             </div>
 
@@ -90,7 +90,7 @@ export function FitForgeShowcase() {
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/8 bg-[#080C15] px-4 py-2.5 font-mono text-[10px] text-[#9EA7BD]">
               <span>Flow: Requirements → Agno Agents → Workout &amp; Nutrition Plans</span>
-              <span className="text-[#4CE0B0]">Deployed on Render</span>
+              <span className="text-[#4CE0B0]">Verified Local Repo</span>
             </div>
           </div>
         </div>
@@ -99,10 +99,10 @@ export function FitForgeShowcase() {
         <div className="space-y-5 lg:col-span-5">
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-mono text-[11px] tracking-[0.18em] text-[#6B93FF]">
-              PROJECT 04
+              FLAGSHIP 02
             </span>
             <span className="rounded-full border border-[#3B6DFF]/40 bg-[#3B6DFF]/12 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8FB0FF]">
-              Deployed Application · 2026
+              Full-Stack Build · 2026
             </span>
           </div>
 
@@ -111,24 +111,23 @@ export function FitForgeShowcase() {
           </h3>
 
           <p className="text-sm leading-relaxed text-[#9DA6BC] md:text-[15px]">
-            An AI-integrated fitness platform generating personalized workout
-            and nutrition plans from user-provided requirements. Powered by
-            Agno orchestrating Gemini 2.0 Flash agents inside a full-stack
-            React/Vite and Node.js/Express application using PostgreSQL, Redis,
-            and Docker.
+            A modular Django 4.2 and DRF 3.15.1 fitness platform generating
+            personalized workout and nutrition plans from user requirements,
+            using Agno 1.2.6 with Meta Llama 3.3 70B (NVIDIA), Redis, and
+            Docker across four application modules.
           </p>
 
           <div className="flex flex-wrap gap-1.5 pt-1">
             {[
-              "React",
-              "Vite",
-              "Node.js",
-              "Express",
+              "Python",
+              "Django 4.2",
+              "DRF 3.15.1",
+              "Agno 1.2.6",
+              "Llama 3.3 70B",
               "PostgreSQL",
               "Redis",
               "Docker",
-              "Agno",
-              "Gemini 2.0 Flash",
+              "Gunicorn",
             ].map((tag) => (
               <span
                 key={tag}

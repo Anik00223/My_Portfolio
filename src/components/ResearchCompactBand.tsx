@@ -84,7 +84,7 @@ export function ResearchCompactBand() {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4B16A]/45 bg-[#D4B16A]/12 px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-[#F1D592]">
-                    <Mic2 className="h-3 w-3" /> Accepted Oral Paper
+                    <Mic2 className="h-3 w-3" /> Accepted Oral Presentation
                   </span>
                   <span className="font-mono text-[10px] text-[#969FA8]">
                     23–24 Dec 2026 · Silchar

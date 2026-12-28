@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   Coffee,
   ExternalLink,
-  PencilLine,
   Shield,
   Waypoints,
 } from "lucide-react";
@@ -111,12 +110,9 @@ function renderRoomProjectCard(id: string) {
           </div>
           <h3 className="text-3xl font-medium tracking-[-0.03em]">Sentinel AI</h3>
           <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#A3ABB6]">
-            A planned flagship AI project currently in development. Architecture,
-            datasets, and outcomes remain editable until verified milestones are
-            completed.
-          </p>
-          <p className="mt-5 inline-flex items-center gap-1.5 font-mono text-[10px] text-[#8C94A0]">
-            <PencilLine className="h-3.5 w-3.5" /> Edit in src/data/portfolio.ts
+            Upcoming flagship AI initiative currently in early framing and
+            development. Detailed documentation will be published as milestones
+            are completed.
           </p>
         </article>
       );
@@ -133,11 +129,9 @@ function renderRoomProjectCard(id: string) {
           </div>
           <h3 className="text-3xl font-medium tracking-[-0.03em]">Rehab AI</h3>
           <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#A3ABB6]">
-            An AI-focused rehabilitation project under development. No clinical
-            functionality, results, or unverified features are claimed.
-          </p>
-          <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] text-[#8C94A0]">
-            <PencilLine className="h-3.5 w-3.5" /> Edit in src/data/portfolio.ts
+            Upcoming AI-focused rehabilitation initiative currently under
+            development. Further details will follow as implementation
+            progresses.
           </p>
         </article>
       );
@@ -149,16 +143,14 @@ function renderRoomProjectCard(id: string) {
               ADDITIONAL · SOFTWARE
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D37227]/45 bg-[#D37227]/15 px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#F1B17E]">
-              <Coffee className="h-3 w-3" /> Java · Editable
+              <Coffee className="h-3 w-3" /> Java
             </span>
           </div>
           <h3 className="text-3xl font-medium tracking-[-0.03em]">HealthMate</h3>
           <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#A3ABB6]">
-            A Java-based software development project. Description kept editable
-            until verified modules and repository links are added.
-          </p>
-          <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-[10px] text-[#8C94A0]">
-            <PencilLine className="h-3.5 w-3.5" /> Edit in src/data/portfolio.ts
+            Software engineering project implemented in Java, focused on
+            structured object-oriented design and practical application
+            development.
           </p>
         </article>
       );

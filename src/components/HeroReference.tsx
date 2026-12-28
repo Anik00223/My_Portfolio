@@ -43,16 +43,16 @@ export function HeroReference({
       id="top"
       className={`relative flex min-h-screen w-full flex-col justify-between pt-14 transition-colors duration-700 ${
         isDay
-          ? "bg-[#EFEDE7] text-[#17191C]"
+          ? "bg-[#F1EEE5] text-[#28332D]"
           : "bg-[#15191D] text-[#F4F3EE]"
       }`}
     >
-      {/* Subtle architectural vignette */}
+      {/* Subtle architectural daylight / night glow */}
       <div
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${
           isDay
-            ? "bg-[radial-gradient(circle_at_76%_42%,rgba(255,255,255,0.65),transparent_55%)]"
+            ? "daylight-breathe bg-[radial-gradient(ellipse_at_76%_34%,rgba(182,155,116,0.22)_0%,rgba(137,151,129,0.14)_36%,transparent_66%)]"
             : "bg-[radial-gradient(circle_at_76%_42%,rgba(62,76,94,0.28),transparent_58%)]"
         }`}
       />
@@ -64,12 +64,12 @@ export function HeroReference({
           <div className="mb-5 flex items-center gap-2.5">
             <span
               className={`h-1.5 w-1.5 rounded-full ${
-                isDay ? "bg-[#17191C]" : "bg-[#D4B16A]"
+                isDay ? "bg-[#536B58]" : "bg-[#D4B16A]"
               }`}
             />
             <span
               className={`text-[12px] font-medium tracking-[-0.01em] ${
-                isDay ? "text-[#585C64]" : "text-[#A7AEB8]"
+                isDay ? "text-[#666D63]" : "text-[#A7AEB8]"
               }`}
             >
               AI/ML Developer &amp; Researcher · AMRIT 2026
@@ -80,7 +80,7 @@ export function HeroReference({
             Hi, I&apos;m Anik.
             <span
               className={`mt-1 block font-normal transition-colors duration-700 ${
-                isDay ? "text-[#90949C]" : "text-[#7A818C]"
+                isDay ? "text-[#666D63]" : "text-[#7A818C]"
               }`}
             >
               I am {current.article}
@@ -139,9 +139,9 @@ export function HeroReference({
 
               {/* Active flipping card */}
               <div
-                className={`relative z-20 min-h-[104px] overflow-hidden rounded-2xl border px-6 py-6 shadow-[0_24px_48px_-22px_rgba(0,0,0,0.34)] transition-colors duration-500 sm:min-h-[124px] sm:px-8 sm:py-7 ${
+                className={`relative z-20 min-h-[104px] overflow-hidden rounded-2xl border px-6 py-6 shadow-[0_24px_48px_-24px_rgba(40,51,45,0.28)] transition-colors duration-500 sm:min-h-[124px] sm:px-8 sm:py-7 ${
                   isDay
-                    ? "border-black/[0.08] bg-[#FAF9F6] text-[#17191C]"
+                    ? "border-[#28332D]/12 bg-[#EAE6DA] text-[#28332D]"
                     : "border-white/15 bg-[#F7F6F2] text-[#17191C]"
                 }`}
               >
@@ -159,7 +159,7 @@ export function HeroReference({
                     style={{ transformOrigin: "top center" }}
                     className="flex items-center justify-between gap-4"
                   >
-                    <span className="text-[clamp(1.65rem,3.6vw,2.85rem)] font-medium leading-none tracking-[-0.035em] text-[#17191C]">
+                    <span className={`text-[clamp(1.65rem,3.6vw,2.85rem)] font-medium leading-none tracking-[-0.035em] ${isDay ? "text-[#28332D]" : "text-[#17191C]"}`}>
                       {current.label}
                     </span>
                   </motion.div>
@@ -174,7 +174,7 @@ export function HeroReference({
 
           <p
             className={`mt-9 max-w-lg text-[15px] leading-relaxed transition-colors duration-700 ${
-              isDay ? "text-[#585C64]" : "text-[#A7AEB8]"
+              isDay ? "text-[#586056]" : "text-[#A7AEB8]"
             }`}
           >
             {SITE_PROFILE.heroLead}
@@ -186,9 +186,9 @@ export function HeroReference({
               type="button"
               onClick={() => smoothScrollTo("#projects")}
               data-cursor="Enter"
-              className={`group inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-sm font-medium transition-all duration-300 ${
+              className={`group inline-flex items-center gap-3 rounded-full py-2 pl-6 pr-2 text-sm font-medium transition-all duration-300 active:scale-[0.97] ${
                 isDay
-                  ? "bg-[#17191C] text-[#F4F3EE] hover:bg-[#2E6DB8]"
+                  ? "bg-[#536B58] text-[#F1EEE5] shadow-[0_14px_30px_-14px_rgba(83,107,88,0.65)] hover:bg-[#3F5343]"
                   : "bg-[#F4F3EE] text-[#15191D] hover:bg-[#D47126] hover:text-white"
               }`}
             >
@@ -196,7 +196,7 @@ export function HeroReference({
               <span
                 className={`flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5 ${
                   isDay
-                    ? "bg-[#F4F3EE] text-[#17191C]"
+                    ? "bg-[#F1EEE5] text-[#28332D]"
                     : "bg-[#15191D] text-[#F4F3EE]"
                 }`}
               >
@@ -207,9 +207,9 @@ export function HeroReference({
             <a
               href={SITE_PROFILE.resumePath}
               download="Anik-Das-Resume.pdf"
-              className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-medium transition ${
+              className={`inline-flex items-center gap-2 rounded-full border px-5 py-3 text-sm font-medium transition active:scale-[0.97] ${
                 isDay
-                  ? "border-black/15 text-[#17191C] hover:border-black/40"
+                  ? "border-[#28332D]/20 bg-[#E8E6DC]/60 text-[#28332D] hover:border-[#536B58] hover:bg-[#E8E6DC]"
                   : "border-white/18 text-[#F4F3EE] hover:border-white/45"
               }`}
             >
@@ -221,7 +221,7 @@ export function HeroReference({
               type="button"
               onClick={() => smoothScrollTo("#contact")}
               className={`text-sm font-medium underline-offset-4 transition hover:underline ${
-                isDay ? "text-[#4D5159]" : "text-[#B6BDC8]"
+                isDay ? "text-[#536B58]" : "text-[#B6BDC8]"
               }`}
             >
               Let&apos;s connect
@@ -289,7 +289,7 @@ export function HeroReference({
       {/* Bottom 3-Column Hairline Status Bar (exact reference bottom strip!) */}
       <div
         className={`relative z-10 border-t transition-colors duration-700 ${
-          isDay ? "border-black/10 text-[#5D6169]" : "border-white/10 text-[#8F96A0]"
+          isDay ? "border-[#28332D]/10 text-[#666D63]" : "border-white/10 text-[#8F96A0]"
         }`}
       >
         <div className="mx-auto flex max-w-[1520px] flex-wrap items-center justify-between gap-3 px-6 py-4 font-mono text-[10px] uppercase tracking-[0.18em] md:px-10">

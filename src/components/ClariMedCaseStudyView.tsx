@@ -11,11 +11,11 @@ export function ClariMedCaseStudyView() {
     <main className="min-h-screen bg-[#07090F] grid-obsidian text-[#F3F1EC]">
       <div className="mx-auto max-w-[1320px] px-6 pt-12 pb-24 md:px-12 md:pt-16">
         <Link
-          href="/#research"
+          href="/#projects"
           className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8CDD9] transition hover:border-[#3B6DFF] hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to Portfolio</span>
+          <span>Back to Projects</span>
         </Link>
 
         {/* Hero Title */}
@@ -160,13 +160,7 @@ export function ClariMedCaseStudyView() {
           </div>
         </section>
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8">
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 text-sm text-[#C8CDD9] transition hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" /> Return to all projects
-          </Link>
+        <div className="mt-14 flex justify-end border-t border-white/10 pt-8">
           <Link
             href="/#contact"
             className="rounded-full bg-[#3B6DFF] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#4D7BFF]"

@@ -41,7 +41,6 @@
 html {
   background-color: #111518;
   color: #f4f3ee;
-  scroll-behavior: smooth;
   overflow-x: clip;
 }
 
@@ -275,25 +274,25 @@ body {
     rgba(255, 255, 255, 0.03) 50%,
     rgba(17, 21, 24, 0.14) 100%
   );
-  backdrop-filter: blur(16px) saturate(185%) brightness(1.06);
-  -webkit-backdrop-filter: blur(16px) saturate(185%) brightness(1.06);
+  backdrop-filter: blur(8px) saturate(165%) brightness(1.05);
+  -webkit-backdrop-filter: blur(8px) saturate(165%) brightness(1.05);
 }
 
 .liquid-glass-fluid-light {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.36) 0%,
-    rgba(239, 237, 231, 0.2) 50%,
-    rgba(255, 255, 255, 0.18) 100%
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(239, 237, 231, 0.18) 50%,
+    rgba(255, 255, 255, 0.16) 100%
   );
-  backdrop-filter: blur(16px) saturate(175%) brightness(1.05);
-  -webkit-backdrop-filter: blur(16px) saturate(175%) brightness(1.05);
+  backdrop-filter: blur(8px) saturate(160%) brightness(1.04);
+  -webkit-backdrop-filter: blur(8px) saturate(160%) brightness(1.04);
 }
 
 @media (min-width: 1024px) {
   .liquid-glass-fluid {
-    backdrop-filter: url(#liquid-refract) blur(14px) saturate(190%) brightness(1.07);
-    -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(1.07);
+    backdrop-filter: url(#liquid-refract) blur(12px) saturate(185%) brightness(1.06);
+    -webkit-backdrop-filter: blur(12px) saturate(185%) brightness(1.06);
   }
 }
 
@@ -310,6 +309,403 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(31, 157, 118, 0.8);
+}
+
+/* Subtle breathing daylight wash for Light Mode */
+@keyframes daylightBreathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.daylight-breathe {
+  animation: daylightBreathe 9s ease-in-out infinite;
+}
+
+/* =====================================================================
+   WARM EDITORIAL LIGHT MODE (html[data-theme="light"])
+   Dark mode stays 100% untouched. Palette:
+   Ivory #F1EEE5 | Stone #E8E6DC | Charcoal #28332D | Secondary #666D63
+   Forest #536B58 | Sage #899781 | Champagne #B69B74
+   ===================================================================== */
+html[data-theme="light"],
+html[data-theme="light"] body,
+html[data-theme="light"] main {
+  background-color: #f1eee5 !important;
+  color: #28332d !important;
+}
+
+html[data-theme="light"] section,
+html[data-theme="light"] footer {
+  transition: background-color 0.55s ease, color 0.55s ease;
+}
+
+/* Warm translucent ivory Liquid Glass navbar (no harsh white glare) */
+html[data-theme="light"] .liquid-glass-light {
+  background: linear-gradient(
+    180deg,
+    rgba(241, 238, 229, 0.84) 0%,
+    rgba(232, 230, 220, 0.72) 55%,
+    rgba(241, 238, 229, 0.82) 100%
+  );
+  border: 1px solid rgba(83, 107, 88, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 244, 0.72),
+    inset 0 -1px 0 rgba(182, 155, 116, 0.2),
+    0 12px 32px -18px rgba(40, 51, 45, 0.25);
+}
+
+html[data-theme="light"] .liquid-glass-fluid-light {
+  background: linear-gradient(
+    180deg,
+    rgba(241, 238, 229, 0.55) 0%,
+    rgba(137, 151, 129, 0.18) 50%,
+    rgba(182, 155, 116, 0.16) 100%
+  );
+}
+
+/* 2. ABOUT / TIMELINE — Soft Stone → Warm Ivory */
+html[data-theme="light"] #story {
+  background: linear-gradient(180deg, #e8e6dc 0%, #edeae0 55%, #f1eee5 100%) !important;
+  color: #28332d !important;
+}
+html[data-theme="light"] #story .animate-spark {
+  opacity: 0 !important; /* Calm editorial daylight — no particle clutter */
+}
+html[data-theme="light"] #story h2,
+html[data-theme="light"] #story h3,
+html[data-theme="light"] #story p.tnum {
+  color: #28332d !important;
+}
+html[data-theme="light"] #story [class*="text-[#C8C3B2]"],
+html[data-theme="light"] #story [class*="text-[#BDB8A8]"],
+html[data-theme="light"] #story [class*="text-[#B8B3A4]"],
+html[data-theme="light"] #story [class*="text-[#DCD8CB]"],
+html[data-theme="light"] #story [class*="text-[#D8D3C2]"],
+html[data-theme="light"] #story [class*="text-[#E6E2D5]"] {
+  color: #5b6258 !important;
+}
+html[data-theme="light"] #story [class*="text-[#D4B16A]"] {
+  color: #536b58 !important;
+}
+html[data-theme="light"] #story [class*="bg-[#D4B16A]"] {
+  background-color: #536b58 !important;
+  border-color: #536b58 !important;
+  box-shadow: 0 0 12px rgba(83, 107, 88, 0.45) !important;
+}
+html[data-theme="light"] #story [class*="border-white"] {
+  border-color: rgba(83, 107, 88, 0.24) !important;
+}
+html[data-theme="light"] #story [class*="divide-white"] > :not(:first-child) {
+  border-color: rgba(83, 107, 88, 0.16) !important;
+}
+html[data-theme="light"] #story span[aria-hidden="true"] {
+  background-color: #e8e6dc;
+  border-color: rgba(83, 107, 88, 0.45);
+}
+
+/* 3A. PROJECTS — Warm Ivory Gallery + Soft Stone 3D Cards */
+html[data-theme="light"] #projects {
+  background: #f1eee5 !important;
+  color: #28332d !important;
+}
+html[data-theme="light"] #projects h2,
+html[data-theme="light"] #projects h3,
+html[data-theme="light"] #projects p.tnum {
+  color: #28332d !important;
+}
+html[data-theme="light"] #projects article,
+html[data-theme="light"] #projects .grid > div[class*="rounded-2xl"] {
+  background: #e8e6dc !important;
+  border-color: rgba(40, 51, 45, 0.12) !important;
+  color: #28332d !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 244, 0.65),
+    0 20px 44px -28px rgba(40, 51, 45, 0.28) !important;
+}
+html[data-theme="light"] #projects [class*="text-[#C8CDD6]"],
+html[data-theme="light"] #projects [class*="text-[#A3ABB6]"],
+html[data-theme="light"] #projects [class*="text-[#9DA5B0]"],
+html[data-theme="light"] #projects [class*="text-[#98A0AA]"],
+html[data-theme="light"] #projects [class*="text-[#949CA8]"] {
+  color: #5b6258 !important;
+}
+html[data-theme="light"] #projects [class*="text-[#6BE097]"] {
+  color: #536b58 !important;
+}
+html[data-theme="light"] #projects [class*="text-[#DCE5FF]"] {
+  color: #536b58 !important;
+}
+html[data-theme="light"] #projects .t-flagship-eyebrow[data-slug="wastelens-ai"],
+html[data-theme="light"] #projects .t-flagship-pill[data-slug="wastelens-ai"] {
+  color: #214e3a !important;
+  border-color: rgba(33, 78, 58, 0.35) !important;
+  background-color: rgba(83, 107, 88, 0.14) !important;
+}
+html[data-theme="light"] #projects .t-flagship-eyebrow[data-slug="wastelens-ai"] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+html[data-theme="light"] #projects .t-flagship-eyebrow[data-slug="fitforge"],
+html[data-theme="light"] #projects .t-flagship-pill[data-slug="fitforge"] {
+  color: #22448c !important;
+  border-color: rgba(34, 68, 140, 0.32) !important;
+  background-color: rgba(59, 109, 255, 0.11) !important;
+}
+html[data-theme="light"] #projects .t-flagship-eyebrow[data-slug="fitforge"] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+html[data-theme="light"] #projects .t-flagship-eyebrow[data-slug="dailyearn"],
+html[data-theme="light"] #projects .t-flagship-pill[data-slug="dailyearn"] {
+  color: #824313 !important;
+  border-color: rgba(130, 67, 19, 0.32) !important;
+  background-color: rgba(182, 155, 116, 0.22) !important;
+}
+html[data-theme="light"] #projects .t-flagship-eyebrow[data-slug="dailyearn"] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+html[data-theme="light"] #projects [class*="bg-black/25"] {
+  background: rgba(241, 238, 229, 0.78) !important;
+  border-color: rgba(40, 51, 45, 0.1) !important;
+}
+html[data-theme="light"] #projects [class*="border-white"] {
+  border-color: rgba(40, 51, 45, 0.14) !important;
+}
+/* Keep matte-ink architecture mockup panels dark & crisp like framed prints */
+html[data-theme="light"] #projects .light-keep-dark {
+  background: #232a26 !important;
+  color: #f1eee5 !important;
+}
+html[data-theme="light"] #projects .light-keep-dark * {
+  border-color: rgba(241, 238, 229, 0.14);
+}
+html[data-theme="light"] #projects .light-keep-dark [class*="text-[#8FB0FF]"] {
+  color: #a6c1ff !important;
+}
+html[data-theme="light"] #projects .light-keep-dark [class*="text-[#F2AC74]"] {
+  color: #e6c699 !important;
+}
+html[data-theme="light"] #projects a[aria-label*="GitHub"],
+html[data-theme="light"] #projects a[aria-label*="live demo"] {
+  background: rgba(241, 238, 229, 0.85) !important;
+  color: #28332d !important;
+  border-color: rgba(40, 51, 45, 0.18) !important;
+}
+html[data-theme="light"] #projects [class*="text-[#D4B16A]"] {
+  color: #826a46 !important;
+}
+
+/* 3B. FOUR 3D DOORWAYS — Daylit Limestone Gallery (doors keep their real colors!) */
+html[data-theme="light"] .t-doors {
+  background: linear-gradient(180deg, #e8e6dc 0%, #dedad0 100%) !important;
+  color: #28332d !important;
+}
+html[data-theme="light"] .t-doors h2,
+html[data-theme="light"] .t-doors h3,
+html[data-theme="light"] .t-doors strong {
+  color: #28332d !important;
+}
+html[data-theme="light"] .t-doors p,
+html[data-theme="light"] .t-doors li {
+  color: #555c52 !important;
+}
+html[data-theme="light"] .t-doors [class*="text-[#D4B16A]"] {
+  color: #536b58 !important;
+}
+html[data-theme="light"] .t-doors-base {
+  background: linear-gradient(180deg, #cfc9bc 0%, #b9b3a4 100%) !important;
+  border-color: rgba(40, 51, 45, 0.12) !important;
+}
+html[data-theme="light"] .t-doors-floor {
+  background: linear-gradient(180deg, #dcd7ca 0%, #d1ccc0 100%) !important;
+}
+html[data-theme="light"] .t-doors-floor button {
+  background: #536b58 !important;
+  color: #f1eee5 !important;
+  border-color: transparent !important;
+}
+html[data-theme="light"] .t-doors-floor button:hover {
+  background: #3f5343 !important;
+}
+
+/* 4. RESEARCH — Warm Ivory + Soft Stone Cards */
+html[data-theme="light"] #research {
+  background: #f1eee5 !important;
+  border-color: rgba(40, 51, 45, 0.1) !important;
+  color: #28332d !important;
+}
+html[data-theme="light"] #research h2,
+html[data-theme="light"] #research h3,
+html[data-theme="light"] #research p.tnum {
+  color: #28332d !important;
+}
+html[data-theme="light"] #research [class*="bg-[#1B2024]"] {
+  background: #e8e6dc !important;
+  border-color: rgba(40, 51, 45, 0.12) !important;
+}
+html[data-theme="light"] #research [class*="bg-[#14181B]"] {
+  background: #f1eee5 !important;
+  border-color: rgba(40, 51, 45, 0.1) !important;
+}
+html[data-theme="light"] #research [class*="text-[#A3ABB6]"],
+html[data-theme="light"] #research [class*="text-[#969FA8]"],
+html[data-theme="light"] #research [class*="text-[#9DA5AE]"],
+html[data-theme="light"] #research [class*="text-[#8E96A0]"],
+html[data-theme="light"] #research [class*="text-[#858D98]"] {
+  color: #5b6258 !important;
+}
+html[data-theme="light"] #research [class*="text-[#D4B16A]"],
+html[data-theme="light"] #research [class*="text-[#F1D592]"] {
+  color: #536b58 !important;
+}
+html[data-theme="light"] #research [class*="text-[#F4F3EE]"] {
+  color: #28332d !important;
+}
+html[data-theme="light"] #research a[href="/projects/clarimed-ai"] {
+  background: #536b58 !important;
+  color: #f1eee5 !important;
+  border-color: transparent !important;
+}
+/* Keep podium photo bottom overlay label crisp light over dark scrim */
+html[data-theme="light"] #research button[aria-label*="Enlarge"] p,
+html[data-theme="light"] #research button[aria-label*="Enlarge"] span {
+  color: #f1eee5 !important;
+}
+
+/* 5. EXPERIENCE — Soft Stone */
+html[data-theme="light"] #experience {
+  background: #e8e6dc !important;
+  color: #28332d !important;
+}
+html[data-theme="light"] #experience h2,
+html[data-theme="light"] #experience h3 {
+  color: #28332d !important;
+}
+html[data-theme="light"] #experience article {
+  background: linear-gradient(
+    180deg,
+    rgba(241, 238, 229, 0.88) 0%,
+    rgba(241, 238, 229, 0.72) 100%
+  ) !important;
+  border-color: rgba(83, 107, 88, 0.2) !important;
+  box-shadow: 0 24px 52px -30px rgba(40, 51, 45, 0.28);
+}
+html[data-theme="light"] #experience [class*="text-[#6BE097]"] {
+  color: #536b58 !important;
+}
+html[data-theme="light"] #experience [class*="text-[#CFD5DE]"],
+html[data-theme="light"] #experience [class*="text-[#9DA5B0]"],
+html[data-theme="light"] #experience [class*="text-[#D8DCE2]"] {
+  color: #525950 !important;
+}
+html[data-theme="light"] #experience [class*="border-white"] {
+  border-color: rgba(40, 51, 45, 0.14) !important;
+}
+html[data-theme="light"] #experience [class*="bg-white/"] {
+  background: rgba(232, 230, 220, 0.75) !important;
+}
+
+/* 6. TECH STACK — Warm Ivory Constellation */
+html[data-theme="light"] #stack {
+  background: #f1eee5 !important;
+  color: #28332d !important;
+}
+html[data-theme="light"] #stack .grid-obsidian {
+  background-image: none;
+}
+html[data-theme="light"] #stack h2,
+html[data-theme="light"] #stack h3,
+html[data-theme="light"] #stack span.text-xl {
+  color: #28332d !important;
+}
+html[data-theme="light"] #stack [class*="text-[#DCE5FF]"] {
+  color: #536b58 !important;
+}
+html[data-theme="light"] #stack [class*="text-[#6B93FF]"],
+html[data-theme="light"] #stack [class*="text-[#8FB0FF]"] {
+  color: #536b58 !important;
+}
+html[data-theme="light"] #stack [class*="text-[#949CB0]"],
+html[data-theme="light"] #stack [class*="text-[#9DA6BC]"],
+html[data-theme="light"] #stack [class*="text-[#C8CDD9]"],
+html[data-theme="light"] #stack [class*="text-[#DCE2F0]"] {
+  color: #586056 !important;
+}
+html[data-theme="light"] #stack [class*="bg-[#0C101A]"],
+html[data-theme="light"] #stack [class*="bg-[#0E1528]"],
+html[data-theme="light"] #stack [class*="bg-[#0A0E17]"] {
+  background: #e8e6dc !important;
+  border-color: rgba(40, 51, 45, 0.14) !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] #stack [class*="bg-[#080B12]"],
+html[data-theme="light"] #stack [class*="bg-[#10182D]"] {
+  background: #dfdacf !important;
+  border-color: rgba(83, 107, 88, 0.25) !important;
+}
+html[data-theme="light"] #stack [class*="bg-[#3B6DFF]"] {
+  background: #536b58 !important;
+  border-color: #536b58 !important;
+  color: #f1eee5 !important;
+}
+html[data-theme="light"] #stack svg circle {
+  stroke: rgba(83, 107, 88, 0.25);
+}
+
+/* 7. CONTACT FOOTER — Soft Stone */
+html[data-theme="light"] #contact {
+  background: #e4e0d4 !important;
+  border-color: rgba(40, 51, 45, 0.12) !important;
+  color: #28332d !important;
+}
+html[data-theme="light"] #contact h2 {
+  color: #28332d !important;
+}
+html[data-theme="light"] #contact p,
+html[data-theme="light"] #contact a,
+html[data-theme="light"] #contact button {
+  color: #4f564d;
+}
+html[data-theme="light"] #contact [class*="bg-[#F4F3EE]"] {
+  background: #536b58 !important;
+  color: #f1eee5 !important;
+}
+html[data-theme="light"] #contact [class*="bg-[#121619]"] {
+  background: #f1eee5 !important;
+  color: #28332d !important;
+}
+html[data-theme="light"] #contact [class*="border-white"] {
+  border-color: rgba(40, 51, 45, 0.16) !important;
+}
+html[data-theme="light"] #contact [class*="bg-white/"] {
+  background: rgba(241, 238, 229, 0.72) !important;
+}
+html[data-theme="light"] #contact [class*="text-[#4CE0B0]"] {
+  color: #536b58 !important;
+}
+/* Keep contact modal dark editorial when opened? Actually light modal matches seamlessly! */
+html[data-theme="light"] #contact form {
+  background: #f1eee5 !important;
+  color: #28332d !important;
+  border-color: rgba(40, 51, 45, 0.15) !important;
+}
+html[data-theme="light"] #contact form input,
+html[data-theme="light"] #contact form textarea {
+  background: #e8e6dc !important;
+  color: #28332d !important;
+  border-color: rgba(40, 51, 45, 0.18) !important;
+}
+
+/* Gentle tactile press across interactive buttons */
+button:active {
+  transform: scale(0.985);
 }
 
 /* Touch devices hide custom cursor */

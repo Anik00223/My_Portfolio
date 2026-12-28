@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -20,33 +20,9 @@ interface ContactFooterRefProps {
 export function ContactFooterRef({ onOpenRoom }: ContactFooterRefProps) {
   const [formOpen, setFormOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [istTime, setIstTime] = useState("");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
   const [err, setErr] = useState("");
-
-  useEffect(() => {
-    const update = () => {
-      try {
-        setIstTime(
-          new Intl.DateTimeFormat("en-US", {
-            timeZone: SITE_PROFILE.timezone,
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: true,
-          })
-            .format(new Date())
-            .toLowerCase()
-            .replace(" ", "")
-        );
-      } catch {
-        setIstTime("IST");
-      }
-    };
-    update();
-    const id = window.setInterval(update, 30000);
-    return () => window.clearInterval(id);
-  }, []);
 
   const copyEmail = async () => {
     try {
@@ -124,23 +100,26 @@ export function ContactFooterRef({ onOpenRoom }: ContactFooterRefProps) {
               See my work
             </button>
 
-            <button
-              type="button"
-              onClick={copyEmail}
-              className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-4 py-3 font-mono text-[11px] text-[#C8CDD6] transition hover:border-[#D4B16A]/60"
-            >
-              {copied ? (
-                <>
+            <div className="inline-flex items-center overflow-hidden rounded-full border border-white/12 bg-white/[0.03] font-mono text-[11px] text-[#C8CDD6]">
+              <a
+                href={`mailto:${SITE_PROFILE.email}`}
+                className="px-4 py-3 transition hover:text-[#6BE097]"
+              >
+                {SITE_PROFILE.email}
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                className="inline-flex items-center gap-1.5 border-l border-white/12 px-3 py-3 transition hover:bg-white/[0.06] hover:text-white"
+              >
+                {copied ? (
                   <Check className="h-3.5 w-3.5 text-[#4CE0B0]" />
-                  <span>Copied {SITE_PROFILE.email}</span>
-                </>
-              ) : (
-                <>
+                ) : (
                   <Copy className="h-3.5 w-3.5 text-[#D4B16A]" />
-                  <span>{SITE_PROFILE.email}</span>
-                </>
-              )}
-            </button>
+                )}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -204,7 +183,6 @@ export function ContactFooterRef({ onOpenRoom }: ContactFooterRefProps) {
               <div className="space-y-1.5 text-xs">
                 <p>Open to collaborate</p>
                 <p>{SITE_PROFILE.location}</p>
-                <p className="tnum">Local time {istTime || "IST"}</p>
               </div>
               <div className="flex flex-col gap-1.5 text-xs">
                 <a
@@ -224,10 +202,10 @@ export function ContactFooterRef({ onOpenRoom }: ContactFooterRefProps) {
                   LinkedIn · Anik Das
                 </a>
                 <a
-                  href={SITE_PROFILE.phoneHref}
-                  className="tnum text-[#E4E6EB] hover:text-[#D4B16A]"
+                  href={`mailto:${SITE_PROFILE.email}`}
+                  className="text-[#E4E6EB] hover:text-[#D4B16A]"
                 >
-                  {SITE_PROFILE.phone}
+                  {SITE_PROFILE.email}
                 </a>
               </div>
             </div>

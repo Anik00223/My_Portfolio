@@ -17,6 +17,35 @@ import { LiquidGlassFilterDefs, LiquidGlassWave } from "./LiquidGlass";
 
 export function PortfolioApp() {
   const [heroTheme, setHeroTheme] = useState<"day" | "night">("day");
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("ad_hero_theme");
+      if (saved === "day" || saved === "night") {
+        const id = requestAnimationFrame(() => setHeroTheme(saved));
+        return () => cancelAnimationFrame(id);
+      }
+    } catch {
+      // Storage unavailable
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme =
+      heroTheme === "day" ? "light" : "dark";
+  }, [heroTheme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setHeroTheme((prev) => {
+      const next = prev === "day" ? "night" : "day";
+      try {
+        localStorage.setItem("ad_hero_theme", next);
+      } catch {
+        // Storage unavailable
+      }
+      return next;
+    });
+  }, []);
   const [abilityOpen, setAbilityOpen] = useState(false);
   const [enteringDoorId, setEnteringDoorId] = useState<DoorRoomId | null>(null);
   const [activeRoom, setActiveRoom] = useState<DoorRoomId | "all" | null>(null);
@@ -58,9 +87,7 @@ export function PortfolioApp() {
 
       <PullCordNav
         heroTheme={heroTheme}
-        onToggleTheme={() =>
-          setHeroTheme((prev) => (prev === "day" ? "night" : "day"))
-        }
+        onToggleTheme={handleToggleTheme}
         activeRoomOpen={activeRoom !== null}
         onCloseRoom={handleCloseRoom}
       />
@@ -75,10 +102,10 @@ export function PortfolioApp() {
 
       <LiquidGlassWave
         lightTop={heroTheme === "day"}
-        fromTint={heroTheme === "day" ? "rgba(239,237,231,0.22)" : "rgba(21,25,29,0.25)"}
-        toTint="rgba(38,35,24,0.28)"
-        accent="rgba(107, 224, 151, 0.42)"
-        dispersion="rgba(212, 177, 106, 0.34)"
+        fromTint={heroTheme === "day" ? "rgba(241,238,229,0.52)" : "rgba(21,25,29,0.25)"}
+        toTint={heroTheme === "day" ? "rgba(232,230,220,0.48)" : "rgba(38,35,24,0.28)"}
+        accent={heroTheme === "day" ? "rgba(83,107,88,0.3)" : "rgba(107, 224, 151, 0.42)"}
+        dispersion={heroTheme === "day" ? "rgba(182,155,116,0.32)" : "rgba(212, 177, 106, 0.34)"}
       />
 
       {/* 2. ABOUT */}
@@ -87,10 +114,11 @@ export function PortfolioApp() {
       </div>
 
       <LiquidGlassWave
-        fromTint="rgba(29,28,23,0.26)"
-        toTint="rgba(21,25,28,0.26)"
-        accent="rgba(59, 109, 255, 0.42)"
-        dispersion="rgba(107, 224, 151, 0.28)"
+        lightTop={heroTheme === "day"}
+        fromTint={heroTheme === "day" ? "rgba(232,230,220,0.5)" : "rgba(29,28,23,0.26)"}
+        toTint={heroTheme === "day" ? "rgba(241,238,229,0.48)" : "rgba(21,25,28,0.26)"}
+        accent={heroTheme === "day" ? "rgba(137,151,129,0.3)" : "rgba(59, 109, 255, 0.42)"}
+        dispersion={heroTheme === "day" ? "rgba(182,155,116,0.28)" : "rgba(107, 224, 151, 0.28)"}
       />
 
       {/* 3. PROJECTS — 3 Priority Flagships + 3D Doorway Hallway */}
@@ -103,40 +131,44 @@ export function PortfolioApp() {
       />
 
       <LiquidGlassWave
-        fromTint="rgba(22,25,27,0.26)"
-        toTint="rgba(22,26,29,0.26)"
-        accent="rgba(212, 177, 106, 0.42)"
-        dispersion="rgba(124, 108, 240, 0.28)"
+        lightTop={heroTheme === "day"}
+        fromTint={heroTheme === "day" ? "rgba(221,217,204,0.52)" : "rgba(22,25,27,0.26)"}
+        toTint={heroTheme === "day" ? "rgba(241,238,229,0.5)" : "rgba(22,26,29,0.26)"}
+        accent={heroTheme === "day" ? "rgba(182,155,116,0.34)" : "rgba(212, 177, 106, 0.42)"}
+        dispersion={heroTheme === "day" ? "rgba(83,107,88,0.26)" : "rgba(124, 108, 240, 0.28)"}
       />
 
       {/* 4. RESEARCH */}
       <ResearchCompactBand />
 
       <LiquidGlassWave
-        fromTint="rgba(22,26,29,0.24)"
-        toTint="rgba(26,29,25,0.26)"
-        accent="rgba(107, 224, 151, 0.4)"
-        dispersion="rgba(212, 177, 106, 0.24)"
+        lightTop={heroTheme === "day"}
+        fromTint={heroTheme === "day" ? "rgba(241,238,229,0.5)" : "rgba(22,26,29,0.24)"}
+        toTint={heroTheme === "day" ? "rgba(232,230,220,0.48)" : "rgba(26,29,25,0.26)"}
+        accent={heroTheme === "day" ? "rgba(83,107,88,0.28)" : "rgba(107, 224, 151, 0.4)"}
+        dispersion={heroTheme === "day" ? "rgba(182,155,116,0.28)" : "rgba(212, 177, 106, 0.24)"}
       />
 
       {/* 5. EXPERIENCE (Company-only, confidentiality-safe) */}
       <ExperienceSection />
 
       <LiquidGlassWave
-        fromTint="rgba(26,29,25,0.26)"
-        toTint="rgba(7,9,15,0.28)"
-        accent="rgba(124, 108, 240, 0.42)"
-        dispersion="rgba(59, 109, 255, 0.34)"
+        lightTop={heroTheme === "day"}
+        fromTint={heroTheme === "day" ? "rgba(232,230,220,0.5)" : "rgba(26,29,25,0.26)"}
+        toTint={heroTheme === "day" ? "rgba(241,238,229,0.5)" : "rgba(7,9,15,0.28)"}
+        accent={heroTheme === "day" ? "rgba(137,151,129,0.32)" : "rgba(124, 108, 240, 0.42)"}
+        dispersion={heroTheme === "day" ? "rgba(83,107,88,0.24)" : "rgba(59, 109, 255, 0.34)"}
       />
 
       {/* 6. TECH STACK */}
       <TechConstellation />
 
       <LiquidGlassWave
-        fromTint="rgba(7,9,15,0.28)"
-        toTint="rgba(18,22,25,0.28)"
-        accent="rgba(212, 113, 38, 0.42)"
-        dispersion="rgba(107, 147, 255, 0.28)"
+        lightTop={heroTheme === "day"}
+        fromTint={heroTheme === "day" ? "rgba(241,238,229,0.5)" : "rgba(7,9,15,0.28)"}
+        toTint={heroTheme === "day" ? "rgba(228,224,212,0.52)" : "rgba(18,22,25,0.28)"}
+        accent={heroTheme === "day" ? "rgba(182,155,116,0.34)" : "rgba(212, 113, 38, 0.42)"}
+        dispersion={heroTheme === "day" ? "rgba(83,107,88,0.26)" : "rgba(107, 147, 255, 0.28)"}
       />
 
       {/* 7. CONTACT */}

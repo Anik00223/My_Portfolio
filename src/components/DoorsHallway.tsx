@@ -35,7 +35,7 @@ export function DoorsHallway({
   return (
     <section
       id="doors"
-      className="relative overflow-hidden bg-[#23282B] wall-grain pt-24 text-[#F4F3EE] md:pt-32"
+      className="t-doors relative overflow-hidden bg-[#23282B] wall-grain pt-24 text-[#F4F3EE] md:pt-32"
     >
       {/* Subtle overhead corridor spotlight */}
       <div
@@ -248,9 +248,9 @@ export function DoorsHallway({
       {/* REALISTIC FLOOR BASEBOARD + PERSPECTIVE FLOOR */}
       <div className="relative z-10 mt-6 md:mt-0">
         {/* Baseboard moulding lip */}
-        <div className="h-3 w-full border-y border-white/10 bg-gradient-to-b from-[#343A3E] to-[#1A1F22]" />
+        <div className="t-doors-base h-3 w-full border-y border-white/10 bg-gradient-to-b from-[#343A3E] to-[#1A1F22]" />
         {/* Floor surface with quiet "View all 8 projects" action */}
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-gradient-to-b from-[#2B3135] via-[#1C2023] to-[#16191B] px-6 py-7 md:px-12">
+        <div className="t-doors-floor flex flex-wrap items-center justify-between gap-4 bg-gradient-to-b from-[#2B3135] via-[#1C2023] to-[#16191B] px-6 py-7 md:px-12">
           <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#A2AAB3]">
             4 Disciplines · 8 Projects (Completed, Research, Concept, NDA &amp; Planned)
           </p>

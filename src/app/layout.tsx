@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Instrument_Serif,
   JetBrains_Mono,
@@ -37,6 +37,10 @@ const notoBengali = Noto_Sans_Bengali({
   variable: "--font-noto-bengali",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: "Anik Das — AI/ML Developer, Researcher & Creative Technologist",

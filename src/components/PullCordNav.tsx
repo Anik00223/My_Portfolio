@@ -30,63 +30,36 @@ export function PullCordNav({
   onCloseRoom,
 }: PullCordNavProps) {
   const [activeId, setActiveId] = useState<string>("home");
-  const [overDark, setOverDark] = useState(false);
-  const [clockText, setClockText] = useState("");
-  const [dateText, setDateText] = useState("");
   const [cordPulling, setCordPulling] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const updateClock = () => {
-      try {
-        const now = new Date();
-        setClockText(
-          new Intl.DateTimeFormat("en-US", {
-            timeZone: SITE_PROFILE.timezone,
-            hour: "numeric",
-            minute: "2-digit",
-            hour12: true,
-          })
-            .format(now)
-            .toLowerCase()
-            .replace(" ", "")
-        );
-        setDateText(
-          new Intl.DateTimeFormat("en-GB", {
-            timeZone: SITE_PROFILE.timezone,
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-          }).format(now)
-        );
-      } catch {
-        setClockText("IST");
-        setDateText("Assam, India");
-      }
-    };
-    updateClock();
-    const id = window.setInterval(updateClock, 15000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setOverDark(window.scrollY > window.innerHeight * 0.72);
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
       const anchor = window.scrollY + window.innerHeight * 0.34;
+      let nextId = "home";
       for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
         const el = document.getElementById(NAV_ITEMS[i].id);
         if (el && el.offsetTop <= anchor) {
-          setActiveId(NAV_ITEMS[i].id);
+          nextId = NAV_ITEMS[i].id;
           break;
         }
       }
+      setActiveId((prev) => (prev === nextId ? prev : nextId));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(measure);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    measure();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
-  const isDark = menuOpen || activeRoomOpen || overDark || heroTheme === "night";
+  const isDark = activeRoomOpen || heroTheme === "night";
 
   const go = (id: string) => {
     setMenuOpen(false);
@@ -163,32 +136,13 @@ export function PullCordNav({
                       }`}
                     />
                   )}
-                  {item.label}
+                  <span className={active ? (isDark ? "text-[#F4F3EE]" : "text-[#28332D]") : ""}>
+                    {item.label}
+                  </span>
                 </button>
               );
             })}
           </nav>
-
-          {/* Right: Live Local Time & Date (IST) */}
-          <div className="hidden items-center gap-3 whitespace-nowrap text-[11px] lg:flex">
-            <span className={isDark ? "text-[#9AA1AB]" : "text-[#6A6F78]"}>
-              Local time
-            </span>
-            <span className="tnum font-medium">{clockText || "IST"}</span>
-            <span
-              className={`hidden h-3 w-[1px] xl:block ${
-                isDark ? "bg-white/15" : "bg-black/15"
-              }`}
-              aria-hidden="true"
-            />
-            <span
-              className={`hidden xl:inline ${
-                isDark ? "text-[#C9CED6]" : "text-[#3B3E45]"
-              }`}
-            >
-              {dateText || "Assam, India"}
-            </span>
-          </div>
 
           <button
             type="button"
@@ -203,38 +157,39 @@ export function PullCordNav({
         </div>
       </header>
 
-      {/* Preserved hanging brass pull-cord Day/Night switch */}
+      {/* Hanging brass pull-cord Day/Night switch (desktop + compact safe-area mobile) */}
       <div
-        className={`pointer-events-none fixed right-5 top-14 z-[65] hidden transition-opacity duration-300 md:block lg:right-9 ${
-          activeRoomOpen ? "opacity-0" : "opacity-100"
+        className={`pointer-events-none fixed right-[max(10px,env(safe-area-inset-right))] top-[calc(52px+env(safe-area-inset-top))] z-[72] transition-opacity duration-300 md:right-5 md:top-14 lg:right-9 ${
+          activeRoomOpen || menuOpen ? "opacity-0" : "opacity-100"
         }`}
       >
         <motion.button
           type="button"
           onClick={handlePull}
-          animate={{ y: cordPulling ? [0, 26, -6, 0] : 0 }}
-          transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
-          className={`animate-cord-sway group flex flex-col items-center focus-visible:outline-none ${
-            activeRoomOpen ? "pointer-events-none" : "pointer-events-auto"
+          animate={{ y: cordPulling ? [0, 22, -5, 0] : 0 }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+          className={`animate-cord-sway group flex min-h-[44px] min-w-[44px] flex-col items-center px-3 pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1F9D76] ${
+            activeRoomOpen || menuOpen ? "pointer-events-none" : "pointer-events-auto"
           }`}
-          aria-label={`Pull cord to switch hero to ${
+          aria-label={`Pull cord to switch theme to ${
             heroTheme === "day" ? "dark" : "light"
           } mode`}
+          aria-pressed={heroTheme === "night"}
           title={heroTheme === "day" ? "Pull cord: Night Mode" : "Pull cord: Day Mode"}
           data-cursor="Pull"
         >
           <span
-            className={`block h-[132px] w-[1.5px] transition-all duration-300 group-hover:h-[144px] lg:h-[156px] lg:group-hover:h-[168px] ${
+            className={`block h-[56px] w-[1.5px] transition-[height] duration-300 group-active:h-[70px] md:h-[132px] md:group-hover:h-[144px] lg:h-[156px] lg:group-hover:h-[168px] ${
               isDark
                 ? "bg-gradient-to-b from-white/30 via-[#D4B16A] to-[#F3DC9F]"
                 : "bg-gradient-to-b from-black/30 via-[#9C7A33] to-[#C8A24F]"
             }`}
           />
-          <span className="brass-handle relative -mt-0.5 block h-8 w-3.5 rounded-full transition-transform duration-300 group-hover:scale-110">
+          <span className="brass-handle relative -mt-0.5 block h-7 w-3.5 rounded-full transition-transform duration-300 group-hover:scale-110 md:h-8">
             <span className="absolute left-1/2 top-1 h-1.5 w-1 -translate-x-1/2 rounded-full bg-white/55" />
           </span>
           <span
-            className={`mt-2 rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] opacity-0 transition-opacity group-hover:opacity-100 ${
+            className={`mt-2 hidden rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] opacity-0 transition-opacity group-hover:opacity-100 md:block ${
               isDark ? "bg-white/10 text-[#F4F3EE]" : "bg-black/80 text-white"
             }`}
           >
@@ -250,9 +205,17 @@ export function PullCordNav({
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
-            className="fixed inset-0 z-[75] flex flex-col justify-between bg-[#14181B]/96 px-6 pb-10 pt-24 text-[#F4F3EE] backdrop-blur-xl md:hidden"
+            className={`fixed inset-0 z-[75] flex flex-col justify-between px-6 pb-10 pt-24 backdrop-blur-xl md:hidden ${
+              isDark
+                ? "bg-[#14181B]/96 text-[#F4F3EE]"
+                : "bg-[#F1EEE5]/97 text-[#28332D]"
+            }`}
           >
-            <nav className="flex flex-col divide-y divide-white/10">
+            <nav
+              className={`flex flex-col divide-y ${
+                isDark ? "divide-white/10" : "divide-[#28332D]/12"
+              }`}
+            >
               {NAV_ITEMS.map((item, idx) => (
                 <button
                   key={item.id}
@@ -261,7 +224,11 @@ export function PullCordNav({
                   className="flex items-baseline justify-between py-4 text-left text-2xl font-medium tracking-[-0.02em]"
                 >
                   <span>{item.label}</span>
-                  <span className="font-mono text-[10px] text-[#6BE097]">
+                  <span
+                    className={`font-mono text-[10px] ${
+                      isDark ? "text-[#6BE097]" : "text-[#536B58]"
+                    }`}
+                  >
                     0{idx + 1}
                   </span>
                 </button>
@@ -269,19 +236,14 @@ export function PullCordNav({
             </nav>
 
             <div className="space-y-3">
-              <button
-                type="button"
-                onClick={() => {
-                  onToggleTheme();
-                  setMenuOpen(false);
-                }}
-                className="w-full rounded-full border border-white/20 py-3 font-mono text-[10px] uppercase tracking-[0.16em]"
+              <a
+                href={`mailto:${SITE_PROFILE.email}`}
+                className={`block text-center font-mono text-[11px] ${
+                  isDark ? "text-[#6BE097]" : "text-[#536B58]"
+                }`}
               >
-                Switch Hero to {heroTheme === "day" ? "Night" : "Day"} Mode
-              </button>
-              <p className="text-center font-mono text-[10px] text-[#989FA8]">
-                {clockText} · {dateText}
-              </p>
+                {SITE_PROFILE.email}
+              </a>
             </div>
           </motion.div>
         )}
